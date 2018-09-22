@@ -1,6 +1,6 @@
 # Digital Identiry
 
-### Registration,
+### Registration
 Three elements are necessary for registration, 
  - A unique ID (explain later)
  - User’s public address 
@@ -14,7 +14,7 @@ It’s just user’s  public address.
 
 #### Encrypted Person Data
 Personal data includes name, ID number, birthday, home address ...etc. Applications can define what kinds of data should put in. However, if users put all the information in the blockchain directly, it would cost a lot. So, it’s better to put personal data in other storage solutions like IPFS, AWS S3 ...etc. If so, just a link send to blockchain and it would save a lot.
-<br>
+<br><br>
 ### Grant (Data Authorization)
 Here, I use NuCypher to re-encrypt users’ data in case of touching user’s original, plain data. This diagram shows how this happens. 
 **sk** means private key
@@ -39,19 +39,20 @@ Parameter `encryptedRandomKey` is the **sk′e**.
 
 <br><br>
 ### FORMAT
-#### UID 
+#### Registration
+##### UID 
 is hashed by  users’ information. Here, user’s information is in JSon format and using `keccak256` as hash function. Here are field definitions
-##### id
+###### id
  - Every country’s ID number
-##### bDay
+###### bDay
  - Birthday
  Format is `YYYY-MM-DD`
-##### bCountry
+###### bCountry
  - Country of birth
  It follows [ISO3166-1 Alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) 
-##### sign
+###### sign
  - An arbitrary string inputted by users
-##### Example
+###### Example
 ```
 {
     “id”:”A123456789”, 
@@ -60,7 +61,7 @@ is hashed by  users’ information. Here, user’s information is in JSon format
     “sign”:”KIMI”
 }
 ```
-##### Remark
+###### Remark
 Serialize JSon (Be Careful. Any spaces should be removed) before hashing
 ```
 keccak256(“{“ID”:”A123456789”,“BDay”:”1970-01-01”,“BCountry”:”TW”,“Sign”:”KIMI”}”)
@@ -69,11 +70,11 @@ keccak256(“{“ID”:”A123456789”,“BDay”:”1970-01-01”,“BCountry�
 #### Personal data 
 is better to encrypt before upload to internet/blockchain. Even content are only links. Here is the basic format for reference,
 
-##### type
+###### type
 How to to store data,
  - `raw`: raw personal data is in data field
  - `lnk`: data is stored in other accessible place
-##### data
+###### data
 It depends which type you select
  - For `lnk`
 	 - **solution** : `ipfs`, `s3` 
