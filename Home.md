@@ -1,4 +1,4 @@
-# Digital Identiry
+# Smart Contract
 
 ### Registration
 Three elements are necessary for registration, 
