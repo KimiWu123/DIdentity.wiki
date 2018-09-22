@@ -18,7 +18,7 @@ Personal data includes name, ID number, birthday, home address ...etc. Applicati
 ### Grant (Data Authorization)
 Here, I use NuCypher to re-encrypt users’ data in case of touching user’s original, plain data. This diagram shows how this happens. 
 
-[[/images/NuCypher-rekey.png|ALT TEXT]]
+[[https://github.com/KimiWu123/DIdentity/tree/master/images/NuCypher-rekey.png|ALT TEXT]]
 
 
 **sk** means private key
