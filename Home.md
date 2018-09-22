@@ -14,6 +14,28 @@ It’s just user’s  public address.
 
 #### Encrypted Person Data
 Personal data includes name, ID number, birthday, home address ...etc. Applications can define what kinds of data should put in. However, if users put all the information in the blockchain directly, it would cost a lot. So, it’s better to put personal data in other storage solutions like IPFS, AWS S3 ...etc. If so, just a link send to blockchain and it would save a lot.
+<br>
+### Grant (Data Authorization)
+Here, I use NuCypher to re-encrypt users’ data in case of touching user’s original, plain data. This diagram shows how this happens. 
+**sk** means private key
+**pk** means public key
+**rkA→e** means rekey from A to e. Files encrypted by A means only A could decrypt them. If those files are  re-encrypted by **rkA→e**, it means e could decrypt these files.
+The process would be 
+1. A generates a random key ske
+2. **skA** and pke to generate **rkA→e** and then re-encrypt data
+3. Encrypted ske with **pkB** to generate **sk′e** (ie. using B’s public key to encrypt the random private key)
+4. B uses **skB** to decrypt sk′e to get **ske**.  (ie. B uses his private key to decrypt **sk′e** and then get the random private key)
+5. B can use ske to decrypt those data in step2
+
+**rkA→e** could be published, it can’t be reverted to any private keys and using this rekey to re-encrypt any data encrypted by A only the ones who own **ske** could decrypt them.
+**sk′e** could be published. It only can be decrypted by **pkB**.
+**ske** can `NOT` be published. It’s the key to decrypt re-encrypted files. **Careful!**
+
+You can check [NuCypher white paper](https://www.nucypher.com/whitepapers/english.pdf) for more details. In implementation, you need to generate sk′e and pass to smart contract. Here is the function declaration, 
+```
+function grantTo(address _to, uint _expiration, bytes32 _encryptedRandomKey)
+```
+Parameter `encryptedRandomKey` is the **sk′e**.
 
 <br><br>
 ### FORMAT
@@ -43,7 +65,7 @@ Serialize JSon (Be Careful. Any spaces should be removed) before hashing
 ```
 keccak256(“{“ID”:”A123456789”,“BDay”:”1970-01-01”,“BCountry”:”TW”,“Sign”:”KIMI”}”)
 ```
-<br><br>
+<br>
 #### Personal data 
 is better to encrypt before upload to internet/blockchain. Even content are only links. Here is the basic format for reference,
 
@@ -71,26 +93,3 @@ Here is a sample with type `lnk`,
     }
 }
 ```
-
-
-### Grant (Data Authorization)
-Here, I use NuCypher to re-encrypt users’ data in case of touching user’s original, plain data. This diagram shows how this happens. 
-**sk** means private key
-**pk** means public key
-**rkA→e** means rekey from A to e. Files encrypted by A means only A could decrypt them. If those files are  re-encrypted by **rkA→e**, it means e could decrypt these files.
-The process would be 
-1. A generates a random key ske
-2. **skA** and pke to generate **rkA→e** and then re-encrypt data
-3. Encrypted ske with **pkB** to generate **sk′e** (ie. using B’s public key to encrypt the random private key)
-4. B uses **skB** to decrypt sk′e to get **ske**.  (ie. B uses his private key to decrypt **sk′e** and then get the random private key)
-5. B can use ske to decrypt those data in step2
-
-**rkA→e** could be published, it can’t be reverted to any private keys and using this rekey to re-encrypt any data encrypted by A only the ones who own **ske** could decrypt them.
-**sk′e** could be published. It only can be decrypted by **pkB**.
-**ske** can `NOT` be published. It’s the key to decrypt re-encrypted files. **Careful!**
-
-You can check [NuCypher white paper](https://www.nucypher.com/whitepapers/english.pdf) for more details. In implementation, you need to generate sk′e and pass to smart contract. Here is the function declaration, 
-```
-function grantTo(address _to, uint _expiration, bytes32 _encryptedRandomKey)
-```
-Parameter `encryptedRandomKey` is the **sk′e**.
