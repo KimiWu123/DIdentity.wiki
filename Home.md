@@ -17,6 +17,10 @@ Personal data includes name, ID number, birthday, home address ...etc. Applicati
 <br><br>
 ### Grant (Data Authorization)
 Here, I use NuCypher to re-encrypt users’ data in case of touching user’s original, plain data. This diagram shows how this happens. 
+
+[[/images/NuCypher-rekey.png|ALT TEXT]]
+
+
 **sk** means private key
 **pk** means public key
 **rkA→e** means rekey from A to e. Files encrypted by A means only A could decrypt them. If those files are  re-encrypted by **rkA→e**, it means e could decrypt these files.
