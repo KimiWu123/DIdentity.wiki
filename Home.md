@@ -52,7 +52,7 @@ is hashed by  users’ information. Here, user’s information is in JSon format
  It follows [ISO3166-1 Alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) 
 ###### sign
  - An arbitrary string inputted by users
-###### Example
+##### Example
 ```
 {
     “id”:”A123456789”, 
@@ -61,13 +61,14 @@ is hashed by  users’ information. Here, user’s information is in JSon format
     “sign”:”KIMI”
 }
 ```
-###### Remark
+##### Remark
 Serialize JSon (Be Careful. Any spaces should be removed) before hashing
 ```
 keccak256(“{“ID”:”A123456789”,“BDay”:”1970-01-01”,“BCountry”:”TW”,“Sign”:”KIMI”}”)
 ```
 <br>
-#### Personal data 
+
+####  Personal data 
 is better to encrypt before upload to internet/blockchain. Even content are only links. Here is the basic format for reference,
 
 ###### type
