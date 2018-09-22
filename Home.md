@@ -20,6 +20,7 @@ Here, I use NuCypher to re-encrypt users’ data in case of touching user’s or
 
 [[https://github.com/KimiWu123/DIdentity/tree/master/images/NuCypher-rekey.jpg|ALT octocat]]
 ![image2](/images/NuCypher-rekey.png)
+![](https://github.com/KimiWu123/DIdentity/blob/master/images/NuCypher-rekey.png)
 
 **sk** means private key
 **pk** means public key
