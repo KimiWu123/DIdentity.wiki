@@ -19,7 +19,7 @@ Personal data includes name, ID number, birthday, home address ...etc. Applicati
 Here, I use NuCypher to re-encrypt users’ data in case of touching user’s original, plain data. This diagram shows how this happens. 
 
 [[https://github.com/KimiWu123/DIdentity/tree/master/images/NuCypher-rekey.jpg|ALT octocat]]
-![image2](https://github.com/KimiWu123/DIdentity/tree/master/images/NuCypher-rekey.png)
+![image2](/images/NuCypher-rekey.png)
 
 **sk** means private key
 **pk** means public key
